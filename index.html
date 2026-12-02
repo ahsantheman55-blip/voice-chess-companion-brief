@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Chess Companion brief for Codex</title>
+  <style>
+    body {
+      margin: 0 auto;
+      max-width: 44rem;
+      padding: 1.5rem 1.25rem 3rem;
+      background: #f6f0e4;
+      color: #1c1612;
+      font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+      font-size: 1.125rem;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { color: #3b2218; line-height: 1.3; }
+    h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+    h2 { font-size: 1.5rem; margin: 2.2rem 0 0.75rem; padding-top: 0.6rem; border-top: 1px solid #c4b59a; }
+    h3 { font-size: 1.2rem; margin: 1.4rem 0 0.4rem; }
+    p, ul, ol { margin: 0 0 1rem; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin: 0.4rem 0; }
+    label { display: block; margin: 0 0 0.4rem; }
+    textarea#brief-box {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 16rem;
+      margin: 0 0 1.5rem;
+      padding: 0.75rem;
+      border: 2px solid #3b2218;
+      border-radius: 0.25rem;
+      background: #fffdf8;
+      color: #1c1612;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    button.copy-btn {
+      display: block;
+      width: 100%;
+      margin: 1rem 0;
+      padding: 1rem 1.25rem;
+      border: 3px solid #1c1612;
+      border-radius: 0.4rem;
+      background: #6b2a1f;
+      color: #fffdf8;
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    button.copy-btn:focus {
+      outline: 3px solid #1c1612;
+      outline-offset: 3px;
+    }
+    button.copy-btn:hover { background: #4e1e16; }
+    #copy-status {
+      min-height: 1.7em;
+      margin: 0.25rem 0 0.5rem;
+      font-weight: bold;
+    }
+    #copy-fallback {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: pre;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Voice Chess Companion brief for Codex</h1>
+  <p>Tap Copy whole brief to put the whole brief on the clipboard. Then paste it into ChatGPT, Codex or Grok build mode. If you prefer, you can also select all in the text box below and copy it yourself.</p>
+  <button type="button" class="copy-btn" id="copy-brief">Copy whole brief</button>
+  <div id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <h2 id="brief-heading">The brief</h2>
+  <label for="brief-box">The brief in a text box, so you can select all and copy if you prefer.</label>
+  <textarea id="brief-box" readonly rows="24" cols="80">BUILD BRIEF: Voice Chess Companion (an original hands-free, VoiceOver-first chess companion for a totally blind player at a physical board)
+
+WHO IT IS FOR
+A totally blind adult club-level chess player who uses VoiceOver on an iPhone 11 (iOS 17, Safari), with stereo earphones, and who will also use Chrome on an upcoming Pixel 11 Pro. His fingers stay on a physical chessboard. He plays at club strength with a board in front of him, and at novice strength when playing fast or without a board. He wants a serious, original chess companion he can open from a normal https link in Safari: play the computer by voice, hear live analysis from a rotating cast of ancient commentators, browse openings and annotated games by ear, and improve over time without ever having to hunt around the screen. Prefer the word &quot;app&quot; or &quot;companion&quot;. This is not a copy of any existing chess product, and it is not a novelty.
+
+THIS IS AN ORIGINAL DESIGN (do not copy Chesswise or any other chess app)
+Build an original companion around a blind player whose fingers stay on a physical board. Voice is the primary interface. Do not reproduce another app&#x27;s layout, menu tree, command set, help flow, database organisation, or branding. Do not mention Chesswise in the finished app. Study the player&#x27;s needs below and invent a clean VoiceOver-first design of your own: activity-ordered spoken board descriptions, a character-led analysis room, a voice-browsable openings book, and a gentle skill tracker that works in ordinary play as well as in test mode. Compact on-screen buttons under clear headings are a backup only, for when voice input is unavailable.
+
+WHAT TO BUILD
+Build Voice Chess Companion as one self-contained web app (HTML, CSS and JavaScript in one file, or a small static site) that works on iPhone Safari and on Android Chrome from a normal https link. No login. No build step needed to run it. Use chess.js (or equivalent) for move legality and board state, and Stockfish WASM (or an equivalent strong engine running in a Web Worker) for play and analysis. Use the Web Speech API for speech and speech recognition, and the Web Audio API for sound. All recorded sounds must be CC0, CC BY or public domain, with on-page credits. No BBC sounds. Save settings, ratings, current game, openings-book place, and listening or study position in localStorage, and resume exactly where the player left off.
+
+The app has these tightly connected parts, all required in this build:
+1. Hands-free board play against a computer engine, by voice.
+2. Live analysis in a 20-narrator ancient Greek and Roman cast, plus Roddy, with a clean two-stage split between immediate human commentary and later engine findings, including short in-character debate while the engine thinks.
+3. A games database of other players&#x27; annotated games, built from free public-domain historical scores plus original or public-domain annotations, with clean PGN import.
+4. An openings database that is vital to the app, browsable by voice, with a dedicated Openings Book that explains the line in narrator style and can, on request, steward the position forward into a richer advanced tabiya before handing play back.
+5. Adaptive learning that records telemetry after every committed legal move in both test mode and normal board play, with two strictly separate skill ratings: Physical-board play, and Fast / mental play.
+
+FORMAT
+One self-contained web page or small static site. Single-page and offline-friendly once loaded: engine, game scores, opening trees, narration templates and character data must be embedded or bundled locally, not fetched from a remote API at play time (optional later import of a user-supplied PGN file is allowed). No pop-ups, no alert() dialogs, no autoplay on load.
+
+1. BOARD PLAY AGAINST A COMPUTER ENGINE (VOICE FIRST; FINGERS STAY ON THE BOARD)
+The primary mode is ordinary play against the engine. The player keeps his hands on the physical board. He speaks moves and requests; the app answers by speech; he moves the pieces on his own board. Do not require screen taps for ordinary moves on devices that can keep the microphone open.
+
+Voice is the primary interface. Route every spoken move through one shared legal-move validator (the same function used by any on-screen or imported move), so voice, backup buttons, PGN replay and engine moves all obey the same rules and the same spoken warnings.
+
+Required spoken commands (accept close variants and natural phrasing; confirm the parse in speech):
+- Moves: &quot;knight f3&quot;, &quot;e2 to e4&quot;, &quot;bishop takes c3&quot;, &quot;castle kingside&quot;, &quot;castle queenside&quot;, &quot;promote to queen&quot;, and standard coordinate or piece-plus-square forms.
+- Awareness and orientation: &quot;where is everything&quot;, &quot;read the board&quot;, &quot;what&#x27;s attacked&quot;, &quot;what&#x27;s hanging&quot;, &quot;recap&quot;, &quot;quick recap&quot;, &quot;full recap&quot;, plus piece- and square-specific questions such as &quot;where are my knights&quot;, &quot;where is the black queen&quot;, and &quot;what is attacking e5&quot;.
+- Control: &quot;undo&quot; or &quot;take back&quot;, &quot;hint&quot;, &quot;pause&quot;, &quot;resume&quot;, &quot;resign&quot;, &quot;offer draw&quot;, &quot;how am I doing&quot;, &quot;save game&quot;, &quot;export pgn&quot;, &quot;help&quot;, &quot;just in case&quot; (open Coaching and Menus), &quot;back to board&quot;, &quot;verify move&quot;, and &quot;tactical help&quot;.
+- Openings (see section 4): &quot;branch&quot;, &quot;variation&quot;, &quot;main line&quot;, &quot;go back&quot;, &quot;explain this line&quot;, &quot;next variation&quot;, &quot;take me further&quot;, &quot;take me to move 22&quot; (any named move number), and &quot;push this line to move 22&quot;.
+
+Ambiguous and easily misheard moves: if two pieces of the same type can legally reach the named square (for example two knights to f3), do not guess. Speak a short confirmation question (&quot;Knight b to f3, or knight g to f3?&quot;), wait for the answer, and do not start the next decision timer until that confirmation finishes. Also disambiguate common speech confusions, and confirm the parse in plain words before committing:
+- A bare square such as &quot;b3&quot; may mean pawn to b3, or (if legal) a bishop to b3; ask which, unless only one legal reading exists.
+- Homophones and near-homophones: pawn versus bishop (especially &quot;b&quot; / &quot;bee&quot; / &quot;bishop&quot;), knight versus night, &quot;c&quot; versus &quot;see&quot;, &quot;a&quot; versus &quot;eh&quot;, and &quot;to&quot; versus a file letter when the parse is unclear.
+- &quot;Knight to f3&quot; versus &quot;knight f3&quot; versus &quot;Nf3&quot; should be treated as the same command family, then disambiguated only if more than one knight can go there.
+Illegal or incomplete moves get a brief, calm spoken reason, not a scolding, plus the illegal-move sound described in the sound-design section.
+
+Board descriptions must be activity-ordered, never a dull square-by-square tour unless the player asks for a full board. Default recaps start with the most active, most attacked, or most hanging pieces, then king safety, then the main sectors (kingside, centre, queenside), pawn structure, and quiet pieces last. &quot;Where is everything&quot;, &quot;read the board&quot; and &quot;full recap&quot; may give a complete inventory, still grouped by activity and sector rather than a1-to-h8. &quot;Where are my knights&quot; and similar questions should answer only what was asked, briefly. Keep descriptions short enough to follow with hands on a physical board.
+
+Speech recognition, by device:
+- iPhone Safari often drops continuous SpeechRecognition after the app speaks, and on some versions it may be missing or unreliable altogether. Provide a simple, clearly labelled &quot;Listen&quot; or &quot;Wake&quot; button as the first fallback, plus an optional short wake word if it can be made reliable. Announce when the app is listening and when it has stopped listening. Never leave the player unsure whether a move was heard.
+- If SpeechRecognition is unavailable, denied, or keeps failing, say so once in plain words and keep a complete non-microphone path: the Listen button is skipped, and the player can enter moves with compact VoiceOver-friendly piece and square buttons, plus a labelled move text field that accepts &quot;Nf3&quot;, &quot;e2e4&quot; or &quot;knight f3&quot;. This path must use the same legal-move validator.
+- Chrome on Android, including the upcoming Pixel 11 Pro, generally keeps persistent listening more reliably. Use continuous listening there after the first user gesture, restart it cleanly after each utterance, and still keep the Listen / Wake control and the button/text fallback available.
+- After the app speaks, resume listening automatically where the browser allows it; otherwise speak &quot;Tap Listen when you are ready&quot; and focus the Listen button.
+
+Backup controls: compact VoiceOver-friendly buttons and labelled inputs, grouped under clear headings (for example Play, Move, Board, Openings, Study, Settings). These are a backup to voice, not the main way to play, but they must be complete enough to play, undo, recap, save, and export a game if the microphone is absent. No tables. Few pages and little scrolling.
+
+Save, resume, undo and PGN: &quot;undo&quot; and &quot;take back&quot; retract the player&#x27;s last move, or the player&#x27;s last move together with the engine&#x27;s reply if that reply has already been spoken, with a short confirmation. Persist the current game automatically, and restore it on return. Offer &quot;save game&quot; and &quot;export pgn&quot; (and a backup button for each) so the player can keep or share a clean PGN of the current game, including result when known.
+
+The engine is a configurable opponent (several strength levels or rating targets, plus a manual override). The player chooses White or Black, untimed or with a simple clock. The app speaks the engine&#x27;s move in plain words (&quot;Black knight from b8 to c6&quot;) and, if sounds are on, plays a short wooden placement (or capture) cue, then continues the two-stage commentary described below.
+
+INTERFACE CONTROLS AND ACCESSIBILITY GESTURES
+Voice remains the primary way to play, but the on-screen interface must be complete, spacious, and honest about what VoiceOver and TalkBack will actually do. Do not invent gimmicky or &quot;naughty&quot; VoiceOver tricks. Use only clearly labelled buttons, documented voice commands, and the gestures below, each with a fallback, so the player is never blocked if a gesture is intercepted by the system.
+
+The &quot;Just in Case&quot; button, and the Coaching and Menus area.
+Provide a clearly labelled &quot;Just in Case&quot; button, easy to find from the board (and reachable by the voice command &quot;just in case&quot;). It must take the player cleanly off the chess board into a dedicated Coaching and Menus area. This is the place for deeper tools when the player wants them, not a cramped overlay on the board.
+
+Inside Coaching and Menus, do not compact or cram the content. Lay it out under clear headings, with comfortably separated controls, so a VoiceOver or TalkBack user can swipe left and right to browse everything without missing a control. Include at least these headed groups:
+- Coaching and tactical help
+- Openings book
+- Games database
+- Narrator settings (who leads, how much debate, and so on)
+- Sound settings
+- Help
+- Game and engine settings (strength, physical-board or fast/mental bucket, save, export)
+
+Put a clearly labelled &quot;Back to Board&quot; button at the top and again at the bottom of Coaching and Menus, so the player can return straight to the board from either end of the swipe. Voice commands should still handle most day-to-day navigation, including &quot;back to board&quot;.
+
+Two-finger triple tap, and the unified Help system.
+Assign a two-finger triple tap to open and speak the unified Help system. Help must cover every kind of help in one place: voice commands, gestures, board orientation, tactical help, the openings book, engine fast-forward, the narrator cast, and accessibility tips. Keep the spoken help concise and structured by heading, so the player can jump or say &quot;help with openings&quot; and similar.
+
+Be honest about iOS VoiceOver: in iOS Safari, VoiceOver reserves two-finger triple tap for the system Item Chooser. The web app should still wire the gesture listener, so it can work when VoiceOver is off, when Direct Touch or another pass-through mode is in use, or on Android and TalkBack or ordinary touch. It must always be backed up by the voice command &quot;help&quot; and by a dedicated Help button inside Coaching and Menus. Never rely on the two-finger triple tap alone.
+
+Focused-piece smart move verification and tactical help (triple tap, and double-tap-and-hold).
+When the player is focused on one of their own pieces and that piece has a legal move available, treat that legal move — or the primary candidate if several exist — as the likely intended move. Announce it plainly, and if there is more than one legal move, say how many there are and which candidate is being offered first (&quot;Your knight on g1 has three legal moves. The first is knight to f3. Shall I verify that move, or hear the others?&quot;). Let the player verify that specific move and request tactical help on it: is it safe, what does it threaten, what is the opponent&#x27;s best reply, and what do the narrators think.
+
+Implement both of the following gestures as selectable options (both active unless the player picks one in settings):
+- Triple tap (a single-finger triple tap on the focused piece or on its move).
+- Double tap and hold (double-tap-and-hold on the focused piece or on its move).
+
+Include this honest comparison, both in the app&#x27;s Help and in builder comments: with iOS VoiceOver running in Safari, double tap and hold is generally more reliable, because VoiceOver uses double-tap-and-hold as its pass-through gesture and forwards the touch straight to the web app. A single-finger triple tap is frequently intercepted by VoiceOver, or misread as a double-tap activation plus an extra tap. Triple tap works best when VoiceOver is off, or when Direct Touch mode is on. Always provide the voice commands &quot;verify move&quot; and &quot;tactical help&quot;, and a compact fallback button in Coaching and Menus (and, if it can be kept uncluttered, a small labelled button near the board), so the player is never blocked if a gesture does not arrive. Exact VoiceOver gesture reliability on a real iPhone is untested until this app is built and tried; do not claim a gesture works until it has been tested, and keep the voice and button fallbacks in place regardless.
+
+These gestures must never commit a move by themselves. They announce, verify, and offer tactical help. The player still confirms before the move is sent through the shared legal-move validator.
+
+2. LIVE ANALYSIS: TWENTY ANCIENT NARRATORS, PLUS RODDY, WITH A TWO-STAGE ENGINE SPLIT
+Analysis is led by characters, not by a plain lecturer. A rotating cast of twenty of the best ancient Greek and Roman writers and thinkers, plus Roddy, share the room. They know one another personally and address one another by name. They are knowledgeable, humane, rigorous, sociable and diligent. They make illuminating connections. They are allowed an occasional dry wit that stays close to the point, never a routine of jokes. They speak in literary English, in the manner of Herodotus: elegant, readable, and brilliant where the material allows, never fussy and never slangy. Each voice has a distinct temperament and a distinct chess discipline. Distinguish them by wording, cadence, spoken attribution and judgement, not by joke voices, novelty accents, or comic impressions. Daniel reads all of them.
+
+Clean two-stage split (follow this exactly):
+- Stage A, immediately on a move: one lead narrator (sometimes with a single brief interjection) describes what has just moved, in plain words, and offers light human strategy: the idea, the tension, the danger, the plan. This must start at once. Do not make the player wait in silence for the engine.
+- Meanwhile, the chess engine runs deep calculation in a Web Worker in the background. It must never block speech, never freeze the page, and never interrupt the player mid-thought.
+- While the engine is still thinking, two or three relevant narrators may hold a SHORT debate or banter in character (see Debate and banter, below). Keep this to a few sentences. The player can say &quot;pause&quot;, &quot;enough&quot;, or &quot;just the move&quot; to cut it short. If the player starts speaking, or taps Listen, cut the banter off at once, stop speech cleanly, and listen for the new command. Never talk over the player.
+- Stage B, once the engine settles on the position: the same cast reports the concrete findings in character (evaluation, a key line, a tactic found or rejected, who is better and why), without talking over the player, and without turning the room into a wall of numbers. If the player is already speaking or has asked for quiet, wait, then offer the findings (&quot;The engine has settled. Shall I hear it?&quot;).
+
+DEBATE AND BANTER
+The debate is a feature, not background chatter. Pick two or three narrators whose disciplines actually apply to the position (for example Pythagoras spotting a two-move tactical ratio while Herodotus warns about the exposed king, with Roddy keeping them grounded in club-level sense). They may disagree. They address one another by name. When the engine&#x27;s verdict arrives, they react in character: a narrator who was right may be wry rather than smug; a narrator who was wrong should concede cleanly; Roddy translates any remaining abstraction into something a club player can use at the board. Never let banter delay a legal-move confirmation, and never let it drown the next move. Banter must yield immediately when the player speaks or when Listen is tapped: cancel the current utterance, close the debate, and attend to the player.
+
+THE CAST (all twenty, plus Roddy)
+Implement all of the following as first-class characters. Do not collapse them into a generic &quot;ancient narrator&quot;. You may add further characters later only through the extensible format below.
+
+1. Pythagoras — immediate tactics, piece-value arithmetic, and number-ratios on the board.
+2. Herodotus — king safety, grand narrative, and the unfolding story of the game. He is also the literary model for the room&#x27;s English.
+3. Thucydides — long-term strategic cause and effect, refusing wishful thinking.
+4. Julius Caesar — tempo, rapid flank marches, bridge-building breakthroughs, and seizing the initiative.
+5. Archimedes — board geometry, diagonals, pins, skewers and levers.
+6. Socrates — probing questions when a tempting move may hide a trap.
+7. Plato — ideal piece placement and the harmony of the whole army.
+8. Aristotle — clear classification of pawn structures and positional principles.
+9. Plutarch — character studies of the two players&#x27; nerves and of turning points.
+10. Cicero — eloquent positional arguments and the weighing of competing plans.
+11. Marcus Aurelius — calm endgame stoicism and the defence of difficult positions.
+12. Seneca — patience, prophylaxis, and avoiding reckless overextension.
+13. Tacitus — dry, cutting one-liners on blunders and hubris, always brief and always earned.
+14. Xenophon — orderly retreats, logistics, and the safe extraction of pieces.
+15. Sophocles — dramatic tension and fatal flaws in a position.
+16. Homer — heroic sacrifices and queen raids.
+17. Virgil — fate, central destiny, and the long pull of the centre.
+18. Ovid — transformations: pawn promotion and piece exchanges.
+19. Pliny the Elder — curious edge-case motifs and rare opening footnotes.
+20. Euclid — endgame triangulation, opposition, and king-and-pawn geometry.
+21. Roddy — a modern-and-ancient commentator Ahsan has used before. Witty, grounded, and practical. He is the bridge between the ancients and modern club chess: he names things the way a club player would, keeps the others from floating off into abstraction, and is allowed a little dry wit without becoming a comic turn. The others know him and address him as Roddy.
+
+Practical arrangement: give each position a lead narrator whose discipline fits (Caesar in a race for tempo, Euclid in a king-and-pawn ending, Pliny in an unusual opening footnote, and so on). Let one or two others, often including Roddy, join when they add something real. Announce the speaker plainly when the lead changes (&quot;Herodotus, here.&quot; / &quot;Roddy will take this.&quot;). Do not hop from voice to voice every sentence. In quieter positions, one calm lead is enough.
+
+EXTENSIBLE CHARACTER FORMAT
+Define every narrator in a clean, modular data file (JSON or a small JS module) so Ahsan can add or edit character prompts later without rewriting the app. Each character record must include at least:
+
+- id: a stable machine key (for example &quot;pythagoras&quot;, &quot;roddy&quot;).
+- name: the spoken display name.
+- era: a short label (for example &quot;Greek&quot;, &quot;Roman&quot;, &quot;bridge&quot;).
+- chess_discipline: the chess jobs this voice should be chosen for.
+- personality_traits: a short list of standing qualities (humane, rigorous, dry wit, and so on).
+- banter_hooks: typical agreements, disagreements, and forms of address toward particular colleagues (for example Pythagoras may challenge Homer&#x27;s taste for sacrifices on numerical grounds; Roddy may gently cut short a speech that has left the board).
+- prompt_template: the actual instruction used to generate that voice&#x27;s lines, written so a new character can be added by appending a record and, if needed, a little extra hook text, without changing the debate engine, the speech engine, or the move validator.
+
+Ship the twenty plus Roddy in this format from the start. Provide a short in-app or on-page note (and a clearly commented example record) explaining how to add a new character. Adding a character must not require a rewrite of game logic.
+
+3. GAMES DATABASE OF ANNOTATED GAMES
+Include a study library of other players&#x27; well-annotated games, playable and browsable by voice (play, pause, previous and next move or game, recap, &quot;explain this move&quot;, jump to a move number). The player can listen as to an audiobook, or step through with hands on the board.
+
+Licensing, stated clearly and followed exactly:
+- Raw historical chess move lists and game scores are facts. Clean public-domain or factual scores from historical archives (including pgnmentor-style collections, when the archive&#x27;s current terms allow that use) may be bundled or offered as import sources.
+- Third-party written commentary, annotations, and modern prose introductions are copyrighted unless they are themselves public domain or clearly licensed for this use. Do not copy modern annotations from pgnmentor.com, commercial databases, or copyrighted books.
+- Pair clean public-domain or factual move scores with original commentary written for this app in the narrator-cast style, or with commentary that is genuinely public domain or permissively licensed. Credit sources. Read and respect each archive&#x27;s current terms of use. Do not scrape behind logins, and do not claim another compiler&#x27;s packaged collection as if it were your own original database.
+
+Starter library (include a solid opening spread of well-known public-domain classic games, with original narrator annotations). Aim for a good handful in each family, not a token example:
+- Indian defences (Nimzo-Indian, King&#x27;s Indian, Grünfeld, Queen&#x27;s Indian, Benoni and related).
+- Spanish Opening / Ruy Lopez.
+- English Opening (true 1.c4 lines).
+- Philidor Defence and the Greco / Italian family (including the Evans Gambit and Classical Italian).
+- Sicilian Defence.
+- Réti Opening and closely related 1.Nf3 flank systems.
+
+Allow the player to import a PGN file cleanly (including files with several games), validate moves, skip or flag illegal games with a spoken reason, and store the imported games locally. Also allow export of the current game, or of a studied game, as PGN. Do not require a server.
+
+V1 scope for the library and openings book: ship a small, curated starter set, not a huge bundled database. A good handful of well-annotated classic games in each family named above, plus a compact openings tree covering those same families (Spanish, English, Indian defences, Philidor and Greco-Italian, Sicilian, and Réti), is enough for version 1. Further games and lines should come in through PGN import, not by packing an encyclopaedic book into the first build.
+
+4. OPENINGS DATABASE AND OPENINGS BOOK (VITAL TO THE APP)
+The openings database is not an afterthought. It is a full interactive opening tree, browsable hands-free by voice, so the player can explore opening families by ear without touching the screen.
+
+Required navigation commands (and close natural variants):
+- &quot;branch&quot; — list or enter the important branches from the current position.
+- &quot;variation&quot; or &quot;next variation&quot; — move to the next sibling line.
+- &quot;main line&quot; — return to or follow the main line.
+- &quot;go back&quot; — retreat one move or one choice, as the player has been doing.
+- &quot;explain this line&quot; — a richer narrator explanation of the current opening: its name, typical plans for both sides, key piece placements, pawn structures, and common traps.
+- Also support &quot;where am I&quot;, &quot;what opening is this&quot;, and choosing a line by name (&quot;Spanish&quot;, &quot;Sicilian Najdorf&quot;, &quot;Réti&quot;).
+
+Integrate a dedicated Openings Book with that tree, in the same ancient-hero cast style:
+
+Book-phase commentary. After the first few moves of a game or of a studied line (the book phase), the app should deliver rich, verbose-quality narrator commentary, not a dry name and a list of moves. Explain the opening&#x27;s name, why it is played, typical plans, where the pieces want to stand, pawn-structure ideas, and the traps that club players actually fall into. The commentary must be good enough that the player can carry on from there with real understanding, hands on the board.
+
+Engine-guided progression into advanced positions, including fast-forward to a target move. On request (for example &quot;take me further&quot;, &quot;show a master line&quot;, &quot;go to a tabiya&quot;, or &quot;steward this forward&quot;), the engine may play out, or steward both sides through, a high-level thematic line that pushes the position into a sharper or more advanced middlegame — a rich master-level tabiya the player may not yet fully understand on his own.
+
+The player must also be able to name a target move and ask the engine to fast-forward there, for example &quot;take me to move 22&quot; or &quot;push this line to move 22&quot;. In that flow:
+- The engine explores and plays out realistic, book-consistent or otherwise strong candidate lines from the current position up to that move number (or to a nearby natural tabiya if the exact move is earlier in a shorter line, which the app must say plainly).
+- Speak the moves at a controlled, followable pace, or offer a compact &quot;jump and describe&quot; option that lands on the target and describes it without rushing every intermediate move unless the player asks to hear them.
+- If more than one important candidate line reaches that move, say so, take a sensible main candidate first, and offer to explore the other candidates afterwards.
+- When the target position is reached, the ancient-hero narrators give a rich, verbose-quality description of the arrived-at position: material, pawn structure, king safety, the most active pieces, immediate threats, and the plans for both sides. The description should be good enough that the player can set the physical board if needed and take over with real understanding.
+- Then the app hands play back to the player.
+
+At that handover, offer clear spoken options:
+- play on from that advanced position against the engine (the intended default);
+- branch into another variation, or explore other candidate lines that also reached (or could reach) the target move;
+- or ask the cast to unpack the ideas more fully before moving a piece.
+
+Do not force the stewarded continuation or the fast-forward. The player may also stay in the early book, ask only for explanation, or leave the book and play an independent move at any time. Independent moves leave the book with a short, calm acknowledgement and ordinary live analysis.
+
+5. ADAPTIVE LEARNING ACROSS TEST MODE AND NORMAL BOARD PLAY
+Do not confine learning to a quiz. One shared telemetry hook must run after every committed legal move, in test mode and in ordinary games alike, quietly updating a live skill profile without turning normal play into an exam.
+
+Implement a single function, recordMoveTelemetry(move, context), and call it from the shared move-commit path (for example from commitMove) for player moves in both modes. Tag each session as physical-board or fast-mental, and as test or normal.
+
+Track these four signals:
+1. Game outcome: win, loss or draw, recorded at the end.
+2. Per-move decision time: start the timer only on the opponent-move speech utterance&#x27;s onend (that is, when the engine&#x27;s move has finished being spoken), not when the engine finishes calculating and not on a screen tap. Pause the timer during recaps, hints, confirmations, opening explanations, and any other app speech or app-initiated interruption. Resume when that speech ends and the player is free to think again.
+3. Position complexity: a simple, inspectable measure from legal-move count, checks, captures, hanging pieces and general tactical tension.
+4. Relative move quality: compare the player&#x27;s move with the engine&#x27;s best move, and weight this signal more gently in normal play than in test mode, so ordinary games never feel like a marked test.
+
+Two strictly separate skill ratings, or buckets, that must never be mixed:
+- Physical-board play (slower, fingers on the board, club-level strength).
+- Fast / mental play (no board, or rapid play, novice-level strength).
+
+Computer strength may optionally drift slowly toward the active bucket over several games, but a manual strength override must always be available and must be easy to set by voice (&quot;set the engine to club level&quot;, &quot;make it easier&quot;, &quot;fixed strength&quot;). Keep mid-game coaching quiet in normal play. Offer a spoken post-game summary and an on-demand &quot;how am I doing&quot; readout (active bucket, recent form, and a short plain-English note). Test mode may be more explicit about missed tactics and decision time, and should still write into the same telemetry hook and the same correct bucket.
+
+6. SOUND DESIGN: WEIGHTED PIECES ON A WOODEN BOARD (REAL RECORDINGS PREFERRED)
+Prefer real recorded sounds with a clear Creative Commons licence (CC0 or CC BY) or public-domain recordings, strongly preferred over synthesised sounds wherever a suitable recording exists. Credit every recording on the page, with title, source, author and licence. No BBC sounds. No sound whose licence is unclear. Search Freesound, Wikimedia Commons, and other clearly licensed collections. Synthesise with the Web Audio API only where no adequate free recording exists, and say so in the credits.
+
+Chessboard move sounds are essential, not decoration. Each piece move must play a reasonably heavy, firm, satisfying solid thud of a substantial weighted chess piece landing on a real wooden board: authoritative and tactile, like a proper tournament piece being set down with confidence. It must not be a flimsy click, and it must not be cartoonishly heavy (not a 60-kilogram slam). Keep the family of sounds consistent, so the board always feels like the same wooden set.
+
+Give each action a distinct tactile variant, still in that same wooden-piece language:
+- Normal move: a single firm, solid placement thud.
+- Capture: a heavier double-contact or strike thud, as if one piece meets another and then lands.
+- Castle: two firm placements, one after the other (king, then rook).
+- Check: the placement (or capture) sound, plus a clear resonant chime or alert, audible but not shrill, never a jump-scare.
+- Promotion: the placement thud, plus a short, distinct brighter confirmation that a new piece has arrived.
+- Illegal move: a gentle low wooden knock or muted buzz, clearly different from a legal placement, followed by the spoken reason. This illegal-move audio is required; some other chess apps omit it, and this one must not.
+
+Also include, each with its own volume and mute:
+- optional quiet clock ticks;
+- optional quiet tournament-room ambience, off by default.
+
+Use these sounds ornamentally and sparingly to paint a vivid, tactile picture for a blind player, never as constant wallpaper. Never use jarring stings, horror cues, sudden shouts, applause beds, or anything frightening. Duck all beds and effects well below speech, and pause or lower them during commentary if they compete. Include a master &quot;Sounds off&quot; control that silences all non-speech audio at once, and plus and minus buttons beside every volume slider.
+
+VOICE: APPLE&#x27;S DANIEL, NAMED EXPLICITLY AND HARDCODED
+iOS Safari&#x27;s default voice setting often fails and does not reliably apply. You must hardcode Apple&#x27;s Daniel voice explicitly, by name, and select it in code, not by hoping the system default is correct.
+
+When voices are loaded, choose the voice with this exact preference order:
+1. A voice whose name contains &quot;Daniel&quot; (match /Daniel/i on voice.name) and whose language is en-GB (match /en-GB/i on voice.lang). This is Apple&#x27;s Daniel.
+2. Any voice whose name contains &quot;Daniel&quot;.
+3. Any en-GB voice.
+4. The device default, but only as a last resort, and only after telling the player that Daniel was not found.
+
+Keep a visible, labelled voice selector (a real &lt;select&gt;, or a short list of clearly named buttons) that lists the available voices. When Daniel is found, that selector must show Daniel selected. If Daniel is not found, the status text must say so in plain words, and the player must be able to pick another voice. Re-apply the chosen voice to every utterance. Do not assume a voice object remains valid forever; refresh the choice after onvoiceschanged. Persist the player&#x27;s choice in localStorage.
+
+Daniel should speak the companion in a calm, clear, serious way. The twenty narrators and Roddy are distinguished by wording, temperament and a brief spoken attribution, not by joke voices, pitch tricks, or novelty speech settings. You may use only very small, tasteful rate or pause differences, if any, and they must never make a commentator sound comic or &quot;characterful&quot; in a pantomime sense.
+
+Load voices with speechSynthesis.getVoices() and the onvoiceschanged event. Follow the speech-engine rules below exactly.
+
+OPTIONAL AUDIO COURSES OR WALK-THROUGHS
+If you bundle any extended audio lecture, openings course, or game walk-through with this app, structure it as a numbered series of parts of about four to five hours each, each ending on a genuine scholarly or chess-intellectual cliffhanger that hands off cleanly to the next part. Give those parts the same compact Previous / Play-Pause / Next chapter controls, saved position, and Daniel voice rules as a serious audiobook. Do not let a course, if present, bury or replace the playable companion. If no such course is included in this build, omit it cleanly; do not ship an empty shell.
+
+NEGATIVE CONSTRAINTS (follow these strictly)
+- This is an original app. Do not copy Chesswise or any other chess product&#x27;s interface, command language, or database packaging.
+- No gimmicky or &quot;naughty&quot; VoiceOver tricks. No hidden labels, no joke button names, no focus traps, no decorative controls that waste a swipe.
+- No joke voices, no novelty accents, no cartoon impressions of the commentators.
+- No intrusive sound effects, no stings, no jump-scares, no applause beds, and no continuous musical wallpaper under play.
+- No pop-ups, no alert() dialogs, no autoplay on load, and no content that depends on sighted layout tricks.
+- No mid-game quizzes in normal play. No mixing of the physical-board rating with the fast / mental rating.
+- No copyrighted third-party annotations. No BBC sounds.
+- Do not interrupt the player mid-thought with engine output. Do not let narrator banter block move confirmation.
+
+BUILDER PUBLISH CONTROL (follow this exactly)
+A known problem with Codex and Grok build mode is that the publish, share or deploy control can disappear, be buried, or be omitted when a prompt mentions special links or accessibility links. That must not happen here.
+
+You must:
+- Keep the publish, share or deploy control clearly visible, clearly labelled, and reachable at all times in the builder interface.
+- Never bury that control behind a hidden menu, never obscure it, never omit it, and never replace it with a dead or unlabelled control.
+- If the work mentions, creates or documents any special links, accessibility links, or similar, still keep the publish control fully surfaced and easy to find.
+- Do not let wording about links, accessibility, or VoiceOver cause you to hide or relocate the publish control.
+
+Do not add extra chrome or gimmicks around this instruction. Simply leave the normal publish control in plain view, and complete the app as specified.
+
+SETTINGS AND LAYOUT (iPhone 11, iOS 17, Safari, VoiceOver)
+- Compact small buttons grouped under clear headings (h2 or h3), so VoiceOver users can jump by heading.
+- All controls are real buttons, labelled inputs or labelled sliders. Status updates go through one polite aria-live region. Keep live updates short so VoiceOver does not cut off the app&#x27;s speech.
+- Voice picker as specified above, with Daniel selected when available.
+- No tables. Few pages and little scrolling. Never move focus unexpectedly, except to the Listen button when listening has stopped and a tap is required.
+- Persist settings, the current game and board, undo history, the active rating bucket, openings-book place, imported games, and voice choice in localStorage, and restore them on return. Announce the restored position in one short sentence.
+- Help text must be honest about lock-screen and offline behaviour, which differs by device. On iPhone Safari, lock-screen audio is not fully reliable because iOS may pause the page when it locks; the screen should be left on, or Auto-Lock set to Never, for long sessions. Use the Screen Wake Lock API (navigator.wakeLock.request(&#x27;screen&#x27;)) when available, and re-request it after visibilitychange. Chrome on the Pixel 11 Pro generally keeps a backgrounded tab alive for longer, but the player should still not rely on a locked or fully backgrounded session without a quick test. Once loaded, the app must play offline without a network (engine, sounds, starter games and openings book bundled locally); only PGN import from a file the player supplies, or a later explicit update, should need a connection. Do not rely on setInterval timing while the screen is locked.
+
+IPHONE SAFARI SPEECH AND AUDIO RULES (please follow exactly; these are what make speech and sound actually work)
+1. iOS will not play audio or speak until the user taps. The FIRST speechSynthesis.speak() call, the first SpeechRecognition start (where used), and the creation and resume() of the AudioContext must happen directly inside a user-gesture handler (Play or Listen), not after a timer or a promise.
+2. Create ONE AudioContext, and call audioCtx.resume() on every Play or Listen tap. Also listen for visibilitychange and resume it when the page returns.
+3. iOS Safari speech can silently stop on long text. Split speech into pieces of 200 characters or less, at sentence or comma boundaries.
+4. Speak ONE utterance at a time. Queue your own pieces in JavaScript and speak the next one in the previous utterance&#x27;s onend. Do not pile many utterances into speechSynthesis at once.
+5. Keep a strong reference to the current SpeechSynthesisUtterance in a variable (for example window.currentUtterance), or iOS may garbage-collect it and onend never fires.
+6. Add a watchdog timer: if onend has not fired within (expected duration plus 4 seconds), or speechSynthesis.speaking is false while you think it should be speaking, cancel and re-speak the current piece, then continue.
+7. Call speechSynthesis.cancel() before starting a new sequence, but never in the middle of the queue&#x27;s normal flow.
+8. Load voices with speechSynthesis.getVoices() and the onvoiceschanged event. Select Apple&#x27;s Daniel explicitly: prefer a voice where voice.name contains &quot;Daniel&quot; and voice.lang is en-GB, then any Daniel, then any en-GB voice, then the default. Re-apply that voice on every utterance. Show Daniel as selected in the voice selector when it is found. Warning: the default voice setting often fails on iOS Safari; hardcoding Daniel by name is required.
+9. Prefer licensed recordings (CC0, CC BY or public domain) for piece placement, capture and check cues, clock ticks and quiet room ambience. Use Web Audio to play those buffers cleanly, and synthesise only as a fallback or for subtle cues. Keep sound volumes well below speech, and duck them while speech plays. Credit every recording on the page. No BBC sounds.
+10. Do not rely on setInterval timing while the screen is locked. iOS may pause the page when it locks. Say this in the help, and use the Screen Wake Lock API as above.
+11. Test in real iPhone Safari with VoiceOver on, and in Chrome on Android if available. Double-tapping Play or Listen with VoiceOver counts as a tap. Make sure VoiceOver&#x27;s own speech does not cut off the app&#x27;s speech: use aria-live polite and keep live updates short. Announce listening state, play, pause, engine moves, and restored position briefly in that region.
+12. No pop-ups, no alert() dialogs and no autoplay on load.
+
+DEFINITION OF DONE
+- On an iPhone 11 in Safari with VoiceOver and stereo earphones, and with a physical board in front of the player, the player can start a game from a Play or Listen tap, hear Daniel (or a clearly announced fallback), speak moves that pass through one shared legal-move validator, receive spoken confirmation of ambiguous moves, hear activity-ordered recaps, and continue after interruptions with a Listen or Wake fallback when Safari drops recognition. Compact labelled buttons under headings remain available as a backup.
+- Live analysis uses the full twenty-narrator Greek and Roman cast plus Roddy, in the two-stage split: immediate human description and light strategy first, short in-character debate by two or three relevant voices while the engine thinks, then a later in-character report of the engine&#x27;s settled findings, never interrupting the player mid-thought. Characters are data-driven in the extensible format specified above.
+- The games database includes a small curated starter library across Indian defences, the Spanish, the English, Philidor and Greco-Italian lines, the Sicilian, and the Réti, with original or public-domain annotations only, clean PGN import and export, and clear respect for archive terms. Version 1 does not ship an encyclopaedic database.
+- The openings database is a compact, voice-browsable tree with branch, variation, main line, go back, explain this line, and next variation. The Openings Book gives rich narrator commentary in the book phase, and can, on request, steward the player into a more advanced thematic position or tabiya, or fast-forward by engine to a named target move (for example move 22), describe the arrived-at position richly in character (material, pawn structure, king safety, active pieces, threats and plans), and hand play back with the options to play on, branch or explore other candidate lines, or unpack the ideas.
+- recordMoveTelemetry runs after every committed legal move in both test mode and normal play, with the four required signals, decision time starting only on the opponent-move speech onend, and two unmixed ratings for physical-board play and fast / mental play, plus a manual engine-strength override.
+- Move sounds are a firm weighted-piece thud on wood, with distinct variants for move, capture, castle, check, promotion and illegal moves. Recorded sounds are licensed, credited, and used sparingly. No BBC sounds. Volume sliders and mute controls work. Ambient sound is off by default.
+- Save and resume work. Undo or takeback works. Banter stops at once if the player speaks. If SpeechRecognition is missing, the button and text-entry path still lets the player finish a game.
+- The &quot;Just in Case&quot; button opens a spacious Coaching and Menus area, with &quot;Back to Board&quot; at the top and bottom, and with headings that can be swiped through in VoiceOver or TalkBack. Two-finger triple tap, &quot;help&quot;, and a Help button all open the unified Help system, with the iOS Item Chooser conflict documented and backed up. Focused-piece verification uses both triple tap and double-tap-and-hold, with the honest VoiceOver pass-through note, plus &quot;verify move&quot;, &quot;tactical help&quot;, and a fallback button; gestures announce and verify, and do not commit a move on their own.
+- There are no gimmicky VoiceOver tricks, joke voices, or intrusive effects. The builder&#x27;s publish, share or deploy control remains clearly surfaced and is never buried or omitted. Every control is reachable and labelled under headings.
+</textarea>
+
+  <h3>The brief, written out</h3>
+        <p>BUILD BRIEF: Voice Chess Companion (an original hands-free, VoiceOver-first chess companion for a totally blind player at a physical board)</p>
+      <h3>WHO IT IS FOR</h3>
+      <p>A totally blind adult club-level chess player who uses VoiceOver on an iPhone 11 (iOS 17, Safari), with stereo earphones, and who will also use Chrome on an upcoming Pixel 11 Pro. His fingers stay on a physical chessboard. He plays at club strength with a board in front of him, and at novice strength when playing fast or without a board. He wants a serious, original chess companion he can open from a normal https link in Safari: play the computer by voice, hear live analysis from a rotating cast of ancient commentators, browse openings and annotated games by ear, and improve over time without ever having to hunt around the screen. Prefer the word &quot;app&quot; or &quot;companion&quot;. This is not a copy of any existing chess product, and it is not a novelty.</p>
+      <h3>THIS IS AN ORIGINAL DESIGN (do not copy Chesswise or any other chess app)</h3>
+      <p>Build an original companion around a blind player whose fingers stay on a physical board. Voice is the primary interface. Do not reproduce another app&#x27;s layout, menu tree, command set, help flow, database organisation, or branding. Do not mention Chesswise in the finished app. Study the player&#x27;s needs below and invent a clean VoiceOver-first design of your own: activity-ordered spoken board descriptions, a character-led analysis room, a voice-browsable openings book, and a gentle skill tracker that works in ordinary play as well as in test mode. Compact on-screen buttons under clear headings are a backup only, for when voice input is unavailable.</p>
+      <h3>WHAT TO BUILD</h3>
+      <p>Build Voice Chess Companion as one self-contained web app (HTML, CSS and JavaScript in one file, or a small static site) that works on iPhone Safari and on Android Chrome from a normal https link. No login. No build step needed to run it. Use chess.js (or equivalent) for move legality and board state, and Stockfish WASM (or an equivalent strong engine running in a Web Worker) for play and analysis. Use the Web Speech API for speech and speech recognition, and the Web Audio API for sound. All recorded sounds must be CC0, CC BY or public domain, with on-page credits. No BBC sounds. Save settings, ratings, current game, openings-book place, and listening or study position in localStorage, and resume exactly where the player left off.</p>
+      <p>The app has these tightly connected parts, all required in this build:</p>
+      <ol>
+        <li>Hands-free board play against a computer engine, by voice.</li>
+        <li>Live analysis in a 20-narrator ancient Greek and Roman cast, plus Roddy, with a clean two-stage split between immediate human commentary and later engine findings, including short in-character debate while the engine thinks.</li>
+        <li>A games database of other players&#x27; annotated games, built from free public-domain historical scores plus original or public-domain annotations, with clean PGN import.</li>
+        <li>An openings database that is vital to the app, browsable by voice, with a dedicated Openings Book that explains the line in narrator style and can, on request, steward the position forward into a richer advanced tabiya before handing play back.</li>
+        <li>Adaptive learning that records telemetry after every committed legal move in both test mode and normal board play, with two strictly separate skill ratings: Physical-board play, and Fast / mental play.</li>
+      </ol>
+      <h3>FORMAT</h3>
+      <p>One self-contained web page or small static site. Single-page and offline-friendly once loaded: engine, game scores, opening trees, narration templates and character data must be embedded or bundled locally, not fetched from a remote API at play time (optional later import of a user-supplied PGN file is allowed). No pop-ups, no alert() dialogs, no autoplay on load.</p>
+      <ol>
+        <li>BOARD PLAY AGAINST A COMPUTER ENGINE (VOICE FIRST; FINGERS STAY ON THE BOARD)</li>
+      </ol>
+      <p>The primary mode is ordinary play against the engine. The player keeps his hands on the physical board. He speaks moves and requests; the app answers by speech; he moves the pieces on his own board. Do not require screen taps for ordinary moves on devices that can keep the microphone open.</p>
+      <p>Voice is the primary interface. Route every spoken move through one shared legal-move validator (the same function used by any on-screen or imported move), so voice, backup buttons, PGN replay and engine moves all obey the same rules and the same spoken warnings.</p>
+      <p>Required spoken commands (accept close variants and natural phrasing; confirm the parse in speech):</p>
+      <ul>
+        <li>Moves: &quot;knight f3&quot;, &quot;e2 to e4&quot;, &quot;bishop takes c3&quot;, &quot;castle kingside&quot;, &quot;castle queenside&quot;, &quot;promote to queen&quot;, and standard coordinate or piece-plus-square forms.</li>
+        <li>Awareness and orientation: &quot;where is everything&quot;, &quot;read the board&quot;, &quot;what&#x27;s attacked&quot;, &quot;what&#x27;s hanging&quot;, &quot;recap&quot;, &quot;quick recap&quot;, &quot;full recap&quot;, plus piece- and square-specific questions such as &quot;where are my knights&quot;, &quot;where is the black queen&quot;, and &quot;what is attacking e5&quot;.</li>
+        <li>Control: &quot;undo&quot; or &quot;take back&quot;, &quot;hint&quot;, &quot;pause&quot;, &quot;resume&quot;, &quot;resign&quot;, &quot;offer draw&quot;, &quot;how am I doing&quot;, &quot;save game&quot;, &quot;export pgn&quot;, &quot;help&quot;, &quot;just in case&quot; (open Coaching and Menus), &quot;back to board&quot;, &quot;verify move&quot;, and &quot;tactical help&quot;.</li>
+        <li>Openings (see section 4): &quot;branch&quot;, &quot;variation&quot;, &quot;main line&quot;, &quot;go back&quot;, &quot;explain this line&quot;, &quot;next variation&quot;, &quot;take me further&quot;, &quot;take me to move 22&quot; (any named move number), and &quot;push this line to move 22&quot;.</li>
+      </ul>
+      <p>Ambiguous and easily misheard moves: if two pieces of the same type can legally reach the named square (for example two knights to f3), do not guess. Speak a short confirmation question (&quot;Knight b to f3, or knight g to f3?&quot;), wait for the answer, and do not start the next decision timer until that confirmation finishes. Also disambiguate common speech confusions, and confirm the parse in plain words before committing:</p>
+      <ul>
+        <li>A bare square such as &quot;b3&quot; may mean pawn to b3, or (if legal) a bishop to b3; ask which, unless only one legal reading exists.</li>
+        <li>Homophones and near-homophones: pawn versus bishop (especially &quot;b&quot; / &quot;bee&quot; / &quot;bishop&quot;), knight versus night, &quot;c&quot; versus &quot;see&quot;, &quot;a&quot; versus &quot;eh&quot;, and &quot;to&quot; versus a file letter when the parse is unclear.</li>
+        <li>&quot;Knight to f3&quot; versus &quot;knight f3&quot; versus &quot;Nf3&quot; should be treated as the same command family, then disambiguated only if more than one knight can go there.</li>
+      </ul>
+      <p>Illegal or incomplete moves get a brief, calm spoken reason, not a scolding, plus the illegal-move sound described in the sound-design section.</p>
+      <p>Board descriptions must be activity-ordered, never a dull square-by-square tour unless the player asks for a full board. Default recaps start with the most active, most attacked, or most hanging pieces, then king safety, then the main sectors (kingside, centre, queenside), pawn structure, and quiet pieces last. &quot;Where is everything&quot;, &quot;read the board&quot; and &quot;full recap&quot; may give a complete inventory, still grouped by activity and sector rather than a1-to-h8. &quot;Where are my knights&quot; and similar questions should answer only what was asked, briefly. Keep descriptions short enough to follow with hands on a physical board.</p>
+      <p>Speech recognition, by device:</p>
+      <ul>
+        <li>iPhone Safari often drops continuous SpeechRecognition after the app speaks, and on some versions it may be missing or unreliable altogether. Provide a simple, clearly labelled &quot;Listen&quot; or &quot;Wake&quot; button as the first fallback, plus an optional short wake word if it can be made reliable. Announce when the app is listening and when it has stopped listening. Never leave the player unsure whether a move was heard.</li>
+        <li>If SpeechRecognition is unavailable, denied, or keeps failing, say so once in plain words and keep a complete non-microphone path: the Listen button is skipped, and the player can enter moves with compact VoiceOver-friendly piece and square buttons, plus a labelled move text field that accepts &quot;Nf3&quot;, &quot;e2e4&quot; or &quot;knight f3&quot;. This path must use the same legal-move validator.</li>
+        <li>Chrome on Android, including the upcoming Pixel 11 Pro, generally keeps persistent listening more reliably. Use continuous listening there after the first user gesture, restart it cleanly after each utterance, and still keep the Listen / Wake control and the button/text fallback available.</li>
+        <li>After the app speaks, resume listening automatically where the browser allows it; otherwise speak &quot;Tap Listen when you are ready&quot; and focus the Listen button.</li>
+      </ul>
+      <p>Backup controls: compact VoiceOver-friendly buttons and labelled inputs, grouped under clear headings (for example Play, Move, Board, Openings, Study, Settings). These are a backup to voice, not the main way to play, but they must be complete enough to play, undo, recap, save, and export a game if the microphone is absent. No tables. Few pages and little scrolling.</p>
+      <p>Save, resume, undo and PGN: &quot;undo&quot; and &quot;take back&quot; retract the player&#x27;s last move, or the player&#x27;s last move together with the engine&#x27;s reply if that reply has already been spoken, with a short confirmation. Persist the current game automatically, and restore it on return. Offer &quot;save game&quot; and &quot;export pgn&quot; (and a backup button for each) so the player can keep or share a clean PGN of the current game, including result when known.</p>
+      <p>The engine is a configurable opponent (several strength levels or rating targets, plus a manual override). The player chooses White or Black, untimed or with a simple clock. The app speaks the engine&#x27;s move in plain words (&quot;Black knight from b8 to c6&quot;) and, if sounds are on, plays a short wooden placement (or capture) cue, then continues the two-stage commentary described below.</p>
+      <h3>INTERFACE CONTROLS AND ACCESSIBILITY GESTURES</h3>
+      <p>Voice remains the primary way to play, but the on-screen interface must be complete, spacious, and honest about what VoiceOver and TalkBack will actually do. Do not invent gimmicky or &quot;naughty&quot; VoiceOver tricks. Use only clearly labelled buttons, documented voice commands, and the gestures below, each with a fallback, so the player is never blocked if a gesture is intercepted by the system.</p>
+      <p>The &quot;Just in Case&quot; button, and the Coaching and Menus area.<br>
+      Provide a clearly labelled &quot;Just in Case&quot; button, easy to find from the board (and reachable by the voice command &quot;just in case&quot;). It must take the player cleanly off the chess board into a dedicated Coaching and Menus area. This is the place for deeper tools when the player wants them, not a cramped overlay on the board.</p>
+      <p>Inside Coaching and Menus, do not compact or cram the content. Lay it out under clear headings, with comfortably separated controls, so a VoiceOver or TalkBack user can swipe left and right to browse everything without missing a control. Include at least these headed groups:</p>
+      <ul>
+        <li>Coaching and tactical help</li>
+        <li>Openings book</li>
+        <li>Games database</li>
+        <li>Narrator settings (who leads, how much debate, and so on)</li>
+        <li>Sound settings</li>
+        <li>Help</li>
+        <li>Game and engine settings (strength, physical-board or fast/mental bucket, save, export)</li>
+      </ul>
+      <p>Put a clearly labelled &quot;Back to Board&quot; button at the top and again at the bottom of Coaching and Menus, so the player can return straight to the board from either end of the swipe. Voice commands should still handle most day-to-day navigation, including &quot;back to board&quot;.</p>
+      <p>Two-finger triple tap, and the unified Help system.<br>
+      Assign a two-finger triple tap to open and speak the unified Help system. Help must cover every kind of help in one place: voice commands, gestures, board orientation, tactical help, the openings book, engine fast-forward, the narrator cast, and accessibility tips. Keep the spoken help concise and structured by heading, so the player can jump or say &quot;help with openings&quot; and similar.</p>
+      <p>Be honest about iOS VoiceOver: in iOS Safari, VoiceOver reserves two-finger triple tap for the system Item Chooser. The web app should still wire the gesture listener, so it can work when VoiceOver is off, when Direct Touch or another pass-through mode is in use, or on Android and TalkBack or ordinary touch. It must always be backed up by the voice command &quot;help&quot; and by a dedicated Help button inside Coaching and Menus. Never rely on the two-finger triple tap alone.</p>
+      <p>Focused-piece smart move verification and tactical help (triple tap, and double-tap-and-hold).<br>
+      When the player is focused on one of their own pieces and that piece has a legal move available, treat that legal move — or the primary candidate if several exist — as the likely intended move. Announce it plainly, and if there is more than one legal move, say how many there are and which candidate is being offered first (&quot;Your knight on g1 has three legal moves. The first is knight to f3. Shall I verify that move, or hear the others?&quot;). Let the player verify that specific move and request tactical help on it: is it safe, what does it threaten, what is the opponent&#x27;s best reply, and what do the narrators think.</p>
+      <p>Implement both of the following gestures as selectable options (both active unless the player picks one in settings):</p>
+      <ul>
+        <li>Triple tap (a single-finger triple tap on the focused piece or on its move).</li>
+        <li>Double tap and hold (double-tap-and-hold on the focused piece or on its move).</li>
+      </ul>
+      <p>Include this honest comparison, both in the app&#x27;s Help and in builder comments: with iOS VoiceOver running in Safari, double tap and hold is generally more reliable, because VoiceOver uses double-tap-and-hold as its pass-through gesture and forwards the touch straight to the web app. A single-finger triple tap is frequently intercepted by VoiceOver, or misread as a double-tap activation plus an extra tap. Triple tap works best when VoiceOver is off, or when Direct Touch mode is on. Always provide the voice commands &quot;verify move&quot; and &quot;tactical help&quot;, and a compact fallback button in Coaching and Menus (and, if it can be kept uncluttered, a small labelled button near the board), so the player is never blocked if a gesture does not arrive. Exact VoiceOver gesture reliability on a real iPhone is untested until this app is built and tried; do not claim a gesture works until it has been tested, and keep the voice and button fallbacks in place regardless.</p>
+      <p>These gestures must never commit a move by themselves. They announce, verify, and offer tactical help. The player still confirms before the move is sent through the shared legal-move validator.</p>
+      <ol>
+        <li>LIVE ANALYSIS: TWENTY ANCIENT NARRATORS, PLUS RODDY, WITH A TWO-STAGE ENGINE SPLIT</li>
+      </ol>
+      <p>Analysis is led by characters, not by a plain lecturer. A rotating cast of twenty of the best ancient Greek and Roman writers and thinkers, plus Roddy, share the room. They know one another personally and address one another by name. They are knowledgeable, humane, rigorous, sociable and diligent. They make illuminating connections. They are allowed an occasional dry wit that stays close to the point, never a routine of jokes. They speak in literary English, in the manner of Herodotus: elegant, readable, and brilliant where the material allows, never fussy and never slangy. Each voice has a distinct temperament and a distinct chess discipline. Distinguish them by wording, cadence, spoken attribution and judgement, not by joke voices, novelty accents, or comic impressions. Daniel reads all of them.</p>
+      <p>Clean two-stage split (follow this exactly):</p>
+      <ul>
+        <li>Stage A, immediately on a move: one lead narrator (sometimes with a single brief interjection) describes what has just moved, in plain words, and offers light human strategy: the idea, the tension, the danger, the plan. This must start at once. Do not make the player wait in silence for the engine.</li>
+        <li>Meanwhile, the chess engine runs deep calculation in a Web Worker in the background. It must never block speech, never freeze the page, and never interrupt the player mid-thought.</li>
+        <li>While the engine is still thinking, two or three relevant narrators may hold a SHORT debate or banter in character (see Debate and banter, below). Keep this to a few sentences. The player can say &quot;pause&quot;, &quot;enough&quot;, or &quot;just the move&quot; to cut it short. If the player starts speaking, or taps Listen, cut the banter off at once, stop speech cleanly, and listen for the new command. Never talk over the player.</li>
+        <li>Stage B, once the engine settles on the position: the same cast reports the concrete findings in character (evaluation, a key line, a tactic found or rejected, who is better and why), without talking over the player, and without turning the room into a wall of numbers. If the player is already speaking or has asked for quiet, wait, then offer the findings (&quot;The engine has settled. Shall I hear it?&quot;).</li>
+      </ul>
+      <h3>DEBATE AND BANTER</h3>
+      <p>The debate is a feature, not background chatter. Pick two or three narrators whose disciplines actually apply to the position (for example Pythagoras spotting a two-move tactical ratio while Herodotus warns about the exposed king, with Roddy keeping them grounded in club-level sense). They may disagree. They address one another by name. When the engine&#x27;s verdict arrives, they react in character: a narrator who was right may be wry rather than smug; a narrator who was wrong should concede cleanly; Roddy translates any remaining abstraction into something a club player can use at the board. Never let banter delay a legal-move confirmation, and never let it drown the next move. Banter must yield immediately when the player speaks or when Listen is tapped: cancel the current utterance, close the debate, and attend to the player.</p>
+      <h3>THE CAST (all twenty, plus Roddy)</h3>
+      <p>Implement all of the following as first-class characters. Do not collapse them into a generic &quot;ancient narrator&quot;. You may add further characters later only through the extensible format below.</p>
+      <ol>
+        <li>Pythagoras — immediate tactics, piece-value arithmetic, and number-ratios on the board.</li>
+        <li>Herodotus — king safety, grand narrative, and the unfolding story of the game. He is also the literary model for the room&#x27;s English.</li>
+        <li>Thucydides — long-term strategic cause and effect, refusing wishful thinking.</li>
+        <li>Julius Caesar — tempo, rapid flank marches, bridge-building breakthroughs, and seizing the initiative.</li>
+        <li>Archimedes — board geometry, diagonals, pins, skewers and levers.</li>
+        <li>Socrates — probing questions when a tempting move may hide a trap.</li>
+        <li>Plato — ideal piece placement and the harmony of the whole army.</li>
+        <li>Aristotle — clear classification of pawn structures and positional principles.</li>
+        <li>Plutarch — character studies of the two players&#x27; nerves and of turning points.</li>
+        <li>Cicero — eloquent positional arguments and the weighing of competing plans.</li>
+        <li>Marcus Aurelius — calm endgame stoicism and the defence of difficult positions.</li>
+        <li>Seneca — patience, prophylaxis, and avoiding reckless overextension.</li>
+        <li>Tacitus — dry, cutting one-liners on blunders and hubris, always brief and always earned.</li>
+        <li>Xenophon — orderly retreats, logistics, and the safe extraction of pieces.</li>
+        <li>Sophocles — dramatic tension and fatal flaws in a position.</li>
+        <li>Homer — heroic sacrifices and queen raids.</li>
+        <li>Virgil — fate, central destiny, and the long pull of the centre.</li>
+        <li>Ovid — transformations: pawn promotion and piece exchanges.</li>
+        <li>Pliny the Elder — curious edge-case motifs and rare opening footnotes.</li>
+        <li>Euclid — endgame triangulation, opposition, and king-and-pawn geometry.</li>
+        <li>Roddy — a modern-and-ancient commentator Ahsan has used before. Witty, grounded, and practical. He is the bridge between the ancients and modern club chess: he names things the way a club player would, keeps the others from floating off into abstraction, and is allowed a little dry wit without becoming a comic turn. The others know him and address him as Roddy.</li>
+      </ol>
+      <p>Practical arrangement: give each position a lead narrator whose discipline fits (Caesar in a race for tempo, Euclid in a king-and-pawn ending, Pliny in an unusual opening footnote, and so on). Let one or two others, often including Roddy, join when they add something real. Announce the speaker plainly when the lead changes (&quot;Herodotus, here.&quot; / &quot;Roddy will take this.&quot;). Do not hop from voice to voice every sentence. In quieter positions, one calm lead is enough.</p>
+      <h3>EXTENSIBLE CHARACTER FORMAT</h3>
+      <p>Define every narrator in a clean, modular data file (JSON or a small JS module) so Ahsan can add or edit character prompts later without rewriting the app. Each character record must include at least:</p>
+      <ul>
+        <li>id: a stable machine key (for example &quot;pythagoras&quot;, &quot;roddy&quot;).</li>
+        <li>name: the spoken display name.</li>
+        <li>era: a short label (for example &quot;Greek&quot;, &quot;Roman&quot;, &quot;bridge&quot;).</li>
+        <li>chess_discipline: the chess jobs this voice should be chosen for.</li>
+        <li>personality_traits: a short list of standing qualities (humane, rigorous, dry wit, and so on).</li>
+        <li>banter_hooks: typical agreements, disagreements, and forms of address toward particular colleagues (for example Pythagoras may challenge Homer&#x27;s taste for sacrifices on numerical grounds; Roddy may gently cut short a speech that has left the board).</li>
+        <li>prompt_template: the actual instruction used to generate that voice&#x27;s lines, written so a new character can be added by appending a record and, if needed, a little extra hook text, without changing the debate engine, the speech engine, or the move validator.</li>
+      </ul>
+      <p>Ship the twenty plus Roddy in this format from the start. Provide a short in-app or on-page note (and a clearly commented example record) explaining how to add a new character. Adding a character must not require a rewrite of game logic.</p>
+      <ol>
+        <li>GAMES DATABASE OF ANNOTATED GAMES</li>
+      </ol>
+      <p>Include a study library of other players&#x27; well-annotated games, playable and browsable by voice (play, pause, previous and next move or game, recap, &quot;explain this move&quot;, jump to a move number). The player can listen as to an audiobook, or step through with hands on the board.</p>
+      <p>Licensing, stated clearly and followed exactly:</p>
+      <ul>
+        <li>Raw historical chess move lists and game scores are facts. Clean public-domain or factual scores from historical archives (including pgnmentor-style collections, when the archive&#x27;s current terms allow that use) may be bundled or offered as import sources.</li>
+        <li>Third-party written commentary, annotations, and modern prose introductions are copyrighted unless they are themselves public domain or clearly licensed for this use. Do not copy modern annotations from pgnmentor.com, commercial databases, or copyrighted books.</li>
+        <li>Pair clean public-domain or factual move scores with original commentary written for this app in the narrator-cast style, or with commentary that is genuinely public domain or permissively licensed. Credit sources. Read and respect each archive&#x27;s current terms of use. Do not scrape behind logins, and do not claim another compiler&#x27;s packaged collection as if it were your own original database.</li>
+      </ul>
+      <p>Starter library (include a solid opening spread of well-known public-domain classic games, with original narrator annotations). Aim for a good handful in each family, not a token example:</p>
+      <ul>
+        <li>Indian defences (Nimzo-Indian, King&#x27;s Indian, Grünfeld, Queen&#x27;s Indian, Benoni and related).</li>
+        <li>Spanish Opening / Ruy Lopez.</li>
+        <li>English Opening (true 1.c4 lines).</li>
+        <li>Philidor Defence and the Greco / Italian family (including the Evans Gambit and Classical Italian).</li>
+        <li>Sicilian Defence.</li>
+        <li>Réti Opening and closely related 1.Nf3 flank systems.</li>
+      </ul>
+      <p>Allow the player to import a PGN file cleanly (including files with several games), validate moves, skip or flag illegal games with a spoken reason, and store the imported games locally. Also allow export of the current game, or of a studied game, as PGN. Do not require a server.</p>
+      <p>V1 scope for the library and openings book: ship a small, curated starter set, not a huge bundled database. A good handful of well-annotated classic games in each family named above, plus a compact openings tree covering those same families (Spanish, English, Indian defences, Philidor and Greco-Italian, Sicilian, and Réti), is enough for version 1. Further games and lines should come in through PGN import, not by packing an encyclopaedic book into the first build.</p>
+      <ol>
+        <li>OPENINGS DATABASE AND OPENINGS BOOK (VITAL TO THE APP)</li>
+      </ol>
+      <p>The openings database is not an afterthought. It is a full interactive opening tree, browsable hands-free by voice, so the player can explore opening families by ear without touching the screen.</p>
+      <p>Required navigation commands (and close natural variants):</p>
+      <ul>
+        <li>&quot;branch&quot; — list or enter the important branches from the current position.</li>
+        <li>&quot;variation&quot; or &quot;next variation&quot; — move to the next sibling line.</li>
+        <li>&quot;main line&quot; — return to or follow the main line.</li>
+        <li>&quot;go back&quot; — retreat one move or one choice, as the player has been doing.</li>
+        <li>&quot;explain this line&quot; — a richer narrator explanation of the current opening: its name, typical plans for both sides, key piece placements, pawn structures, and common traps.</li>
+        <li>Also support &quot;where am I&quot;, &quot;what opening is this&quot;, and choosing a line by name (&quot;Spanish&quot;, &quot;Sicilian Najdorf&quot;, &quot;Réti&quot;).</li>
+      </ul>
+      <p>Integrate a dedicated Openings Book with that tree, in the same ancient-hero cast style:</p>
+      <p>Book-phase commentary. After the first few moves of a game or of a studied line (the book phase), the app should deliver rich, verbose-quality narrator commentary, not a dry name and a list of moves. Explain the opening&#x27;s name, why it is played, typical plans, where the pieces want to stand, pawn-structure ideas, and the traps that club players actually fall into. The commentary must be good enough that the player can carry on from there with real understanding, hands on the board.</p>
+      <p>Engine-guided progression into advanced positions, including fast-forward to a target move. On request (for example &quot;take me further&quot;, &quot;show a master line&quot;, &quot;go to a tabiya&quot;, or &quot;steward this forward&quot;), the engine may play out, or steward both sides through, a high-level thematic line that pushes the position into a sharper or more advanced middlegame — a rich master-level tabiya the player may not yet fully understand on his own.</p>
+      <p>The player must also be able to name a target move and ask the engine to fast-forward there, for example &quot;take me to move 22&quot; or &quot;push this line to move 22&quot;. In that flow:</p>
+      <ul>
+        <li>The engine explores and plays out realistic, book-consistent or otherwise strong candidate lines from the current position up to that move number (or to a nearby natural tabiya if the exact move is earlier in a shorter line, which the app must say plainly).</li>
+        <li>Speak the moves at a controlled, followable pace, or offer a compact &quot;jump and describe&quot; option that lands on the target and describes it without rushing every intermediate move unless the player asks to hear them.</li>
+        <li>If more than one important candidate line reaches that move, say so, take a sensible main candidate first, and offer to explore the other candidates afterwards.</li>
+        <li>When the target position is reached, the ancient-hero narrators give a rich, verbose-quality description of the arrived-at position: material, pawn structure, king safety, the most active pieces, immediate threats, and the plans for both sides. The description should be good enough that the player can set the physical board if needed and take over with real understanding.</li>
+        <li>Then the app hands play back to the player.</li>
+      </ul>
+      <p>At that handover, offer clear spoken options:</p>
+      <ul>
+        <li>play on from that advanced position against the engine (the intended default);</li>
+        <li>branch into another variation, or explore other candidate lines that also reached (or could reach) the target move;</li>
+        <li>or ask the cast to unpack the ideas more fully before moving a piece.</li>
+      </ul>
+      <p>Do not force the stewarded continuation or the fast-forward. The player may also stay in the early book, ask only for explanation, or leave the book and play an independent move at any time. Independent moves leave the book with a short, calm acknowledgement and ordinary live analysis.</p>
+      <ol>
+        <li>ADAPTIVE LEARNING ACROSS TEST MODE AND NORMAL BOARD PLAY</li>
+      </ol>
+      <p>Do not confine learning to a quiz. One shared telemetry hook must run after every committed legal move, in test mode and in ordinary games alike, quietly updating a live skill profile without turning normal play into an exam.</p>
+      <p>Implement a single function, recordMoveTelemetry(move, context), and call it from the shared move-commit path (for example from commitMove) for player moves in both modes. Tag each session as physical-board or fast-mental, and as test or normal.</p>
+      <p>Track these four signals:</p>
+      <ol>
+        <li>Game outcome: win, loss or draw, recorded at the end.</li>
+        <li>Per-move decision time: start the timer only on the opponent-move speech utterance&#x27;s onend (that is, when the engine&#x27;s move has finished being spoken), not when the engine finishes calculating and not on a screen tap. Pause the timer during recaps, hints, confirmations, opening explanations, and any other app speech or app-initiated interruption. Resume when that speech ends and the player is free to think again.</li>
+        <li>Position complexity: a simple, inspectable measure from legal-move count, checks, captures, hanging pieces and general tactical tension.</li>
+        <li>Relative move quality: compare the player&#x27;s move with the engine&#x27;s best move, and weight this signal more gently in normal play than in test mode, so ordinary games never feel like a marked test.</li>
+      </ol>
+      <p>Two strictly separate skill ratings, or buckets, that must never be mixed:</p>
+      <ul>
+        <li>Physical-board play (slower, fingers on the board, club-level strength).</li>
+        <li>Fast / mental play (no board, or rapid play, novice-level strength).</li>
+      </ul>
+      <p>Computer strength may optionally drift slowly toward the active bucket over several games, but a manual strength override must always be available and must be easy to set by voice (&quot;set the engine to club level&quot;, &quot;make it easier&quot;, &quot;fixed strength&quot;). Keep mid-game coaching quiet in normal play. Offer a spoken post-game summary and an on-demand &quot;how am I doing&quot; readout (active bucket, recent form, and a short plain-English note). Test mode may be more explicit about missed tactics and decision time, and should still write into the same telemetry hook and the same correct bucket.</p>
+      <ol>
+        <li>SOUND DESIGN: WEIGHTED PIECES ON A WOODEN BOARD (REAL RECORDINGS PREFERRED)</li>
+      </ol>
+      <p>Prefer real recorded sounds with a clear Creative Commons licence (CC0 or CC BY) or public-domain recordings, strongly preferred over synthesised sounds wherever a suitable recording exists. Credit every recording on the page, with title, source, author and licence. No BBC sounds. No sound whose licence is unclear. Search Freesound, Wikimedia Commons, and other clearly licensed collections. Synthesise with the Web Audio API only where no adequate free recording exists, and say so in the credits.</p>
+      <p>Chessboard move sounds are essential, not decoration. Each piece move must play a reasonably heavy, firm, satisfying solid thud of a substantial weighted chess piece landing on a real wooden board: authoritative and tactile, like a proper tournament piece being set down with confidence. It must not be a flimsy click, and it must not be cartoonishly heavy (not a 60-kilogram slam). Keep the family of sounds consistent, so the board always feels like the same wooden set.</p>
+      <p>Give each action a distinct tactile variant, still in that same wooden-piece language:</p>
+      <ul>
+        <li>Normal move: a single firm, solid placement thud.</li>
+        <li>Capture: a heavier double-contact or strike thud, as if one piece meets another and then lands.</li>
+        <li>Castle: two firm placements, one after the other (king, then rook).</li>
+        <li>Check: the placement (or capture) sound, plus a clear resonant chime or alert, audible but not shrill, never a jump-scare.</li>
+        <li>Promotion: the placement thud, plus a short, distinct brighter confirmation that a new piece has arrived.</li>
+        <li>Illegal move: a gentle low wooden knock or muted buzz, clearly different from a legal placement, followed by the spoken reason. This illegal-move audio is required; some other chess apps omit it, and this one must not.</li>
+      </ul>
+      <p>Also include, each with its own volume and mute:</p>
+      <ul>
+        <li>optional quiet clock ticks;</li>
+        <li>optional quiet tournament-room ambience, off by default.</li>
+      </ul>
+      <p>Use these sounds ornamentally and sparingly to paint a vivid, tactile picture for a blind player, never as constant wallpaper. Never use jarring stings, horror cues, sudden shouts, applause beds, or anything frightening. Duck all beds and effects well below speech, and pause or lower them during commentary if they compete. Include a master &quot;Sounds off&quot; control that silences all non-speech audio at once, and plus and minus buttons beside every volume slider.</p>
+      <h3>VOICE: APPLE&#x27;S DANIEL, NAMED EXPLICITLY AND HARDCODED</h3>
+      <p>iOS Safari&#x27;s default voice setting often fails and does not reliably apply. You must hardcode Apple&#x27;s Daniel voice explicitly, by name, and select it in code, not by hoping the system default is correct.</p>
+      <p>When voices are loaded, choose the voice with this exact preference order:</p>
+      <ol>
+        <li>A voice whose name contains &quot;Daniel&quot; (match /Daniel/i on voice.name) and whose language is en-GB (match /en-GB/i on voice.lang). This is Apple&#x27;s Daniel.</li>
+        <li>Any voice whose name contains &quot;Daniel&quot;.</li>
+        <li>Any en-GB voice.</li>
+        <li>The device default, but only as a last resort, and only after telling the player that Daniel was not found.</li>
+      </ol>
+      <p>Keep a visible, labelled voice selector (a real &lt;select&gt;, or a short list of clearly named buttons) that lists the available voices. When Daniel is found, that selector must show Daniel selected. If Daniel is not found, the status text must say so in plain words, and the player must be able to pick another voice. Re-apply the chosen voice to every utterance. Do not assume a voice object remains valid forever; refresh the choice after onvoiceschanged. Persist the player&#x27;s choice in localStorage.</p>
+      <p>Daniel should speak the companion in a calm, clear, serious way. The twenty narrators and Roddy are distinguished by wording, temperament and a brief spoken attribution, not by joke voices, pitch tricks, or novelty speech settings. You may use only very small, tasteful rate or pause differences, if any, and they must never make a commentator sound comic or &quot;characterful&quot; in a pantomime sense.</p>
+      <p>Load voices with speechSynthesis.getVoices() and the onvoiceschanged event. Follow the speech-engine rules below exactly.</p>
+      <h3>OPTIONAL AUDIO COURSES OR WALK-THROUGHS</h3>
+      <p>If you bundle any extended audio lecture, openings course, or game walk-through with this app, structure it as a numbered series of parts of about four to five hours each, each ending on a genuine scholarly or chess-intellectual cliffhanger that hands off cleanly to the next part. Give those parts the same compact Previous / Play-Pause / Next chapter controls, saved position, and Daniel voice rules as a serious audiobook. Do not let a course, if present, bury or replace the playable companion. If no such course is included in this build, omit it cleanly; do not ship an empty shell.</p>
+      <h3>NEGATIVE CONSTRAINTS (follow these strictly)</h3>
+      <ul>
+        <li>This is an original app. Do not copy Chesswise or any other chess product&#x27;s interface, command language, or database packaging.</li>
+        <li>No gimmicky or &quot;naughty&quot; VoiceOver tricks. No hidden labels, no joke button names, no focus traps, no decorative controls that waste a swipe.</li>
+        <li>No joke voices, no novelty accents, no cartoon impressions of the commentators.</li>
+        <li>No intrusive sound effects, no stings, no jump-scares, no applause beds, and no continuous musical wallpaper under play.</li>
+        <li>No pop-ups, no alert() dialogs, no autoplay on load, and no content that depends on sighted layout tricks.</li>
+        <li>No mid-game quizzes in normal play. No mixing of the physical-board rating with the fast / mental rating.</li>
+        <li>No copyrighted third-party annotations. No BBC sounds.</li>
+        <li>Do not interrupt the player mid-thought with engine output. Do not let narrator banter block move confirmation.</li>
+      </ul>
+      <h3>BUILDER PUBLISH CONTROL (follow this exactly)</h3>
+      <p>A known problem with Codex and Grok build mode is that the publish, share or deploy control can disappear, be buried, or be omitted when a prompt mentions special links or accessibility links. That must not happen here.</p>
+      <p>You must:</p>
+      <ul>
+        <li>Keep the publish, share or deploy control clearly visible, clearly labelled, and reachable at all times in the builder interface.</li>
+        <li>Never bury that control behind a hidden menu, never obscure it, never omit it, and never replace it with a dead or unlabelled control.</li>
+        <li>If the work mentions, creates or documents any special links, accessibility links, or similar, still keep the publish control fully surfaced and easy to find.</li>
+        <li>Do not let wording about links, accessibility, or VoiceOver cause you to hide or relocate the publish control.</li>
+      </ul>
+      <p>Do not add extra chrome or gimmicks around this instruction. Simply leave the normal publish control in plain view, and complete the app as specified.</p>
+      <h3>SETTINGS AND LAYOUT (iPhone 11, iOS 17, Safari, VoiceOver)</h3>
+      <ul>
+        <li>Compact small buttons grouped under clear headings (h2 or h3), so VoiceOver users can jump by heading.</li>
+        <li>All controls are real buttons, labelled inputs or labelled sliders. Status updates go through one polite aria-live region. Keep live updates short so VoiceOver does not cut off the app&#x27;s speech.</li>
+        <li>Voice picker as specified above, with Daniel selected when available.</li>
+        <li>No tables. Few pages and little scrolling. Never move focus unexpectedly, except to the Listen button when listening has stopped and a tap is required.</li>
+        <li>Persist settings, the current game and board, undo history, the active rating bucket, openings-book place, imported games, and voice choice in localStorage, and restore them on return. Announce the restored position in one short sentence.</li>
+        <li>Help text must be honest about lock-screen and offline behaviour, which differs by device. On iPhone Safari, lock-screen audio is not fully reliable because iOS may pause the page when it locks; the screen should be left on, or Auto-Lock set to Never, for long sessions. Use the Screen Wake Lock API (navigator.wakeLock.request(&#x27;screen&#x27;)) when available, and re-request it after visibilitychange. Chrome on the Pixel 11 Pro generally keeps a backgrounded tab alive for longer, but the player should still not rely on a locked or fully backgrounded session without a quick test. Once loaded, the app must play offline without a network (engine, sounds, starter games and openings book bundled locally); only PGN import from a file the player supplies, or a later explicit update, should need a connection. Do not rely on setInterval timing while the screen is locked.</li>
+      </ul>
+      <h3>IPHONE SAFARI SPEECH AND AUDIO RULES (please follow exactly; these are what make speech and sound actually work)</h3>
+      <ol>
+        <li>iOS will not play audio or speak until the user taps. The FIRST speechSynthesis.speak() call, the first SpeechRecognition start (where used), and the creation and resume() of the AudioContext must happen directly inside a user-gesture handler (Play or Listen), not after a timer or a promise.</li>
+        <li>Create ONE AudioContext, and call audioCtx.resume() on every Play or Listen tap. Also listen for visibilitychange and resume it when the page returns.</li>
+        <li>iOS Safari speech can silently stop on long text. Split speech into pieces of 200 characters or less, at sentence or comma boundaries.</li>
+        <li>Speak ONE utterance at a time. Queue your own pieces in JavaScript and speak the next one in the previous utterance&#x27;s onend. Do not pile many utterances into speechSynthesis at once.</li>
+        <li>Keep a strong reference to the current SpeechSynthesisUtterance in a variable (for example window.currentUtterance), or iOS may garbage-collect it and onend never fires.</li>
+        <li>Add a watchdog timer: if onend has not fired within (expected duration plus 4 seconds), or speechSynthesis.speaking is false while you think it should be speaking, cancel and re-speak the current piece, then continue.</li>
+        <li>Call speechSynthesis.cancel() before starting a new sequence, but never in the middle of the queue&#x27;s normal flow.</li>
+        <li>Load voices with speechSynthesis.getVoices() and the onvoiceschanged event. Select Apple&#x27;s Daniel explicitly: prefer a voice where voice.name contains &quot;Daniel&quot; and voice.lang is en-GB, then any Daniel, then any en-GB voice, then the default. Re-apply that voice on every utterance. Show Daniel as selected in the voice selector when it is found. Warning: the default voice setting often fails on iOS Safari; hardcoding Daniel by name is required.</li>
+        <li>Prefer licensed recordings (CC0, CC BY or public domain) for piece placement, capture and check cues, clock ticks and quiet room ambience. Use Web Audio to play those buffers cleanly, and synthesise only as a fallback or for subtle cues. Keep sound volumes well below speech, and duck them while speech plays. Credit every recording on the page. No BBC sounds.</li>
+        <li>Do not rely on setInterval timing while the screen is locked. iOS may pause the page when it locks. Say this in the help, and use the Screen Wake Lock API as above.</li>
+        <li>Test in real iPhone Safari with VoiceOver on, and in Chrome on Android if available. Double-tapping Play or Listen with VoiceOver counts as a tap. Make sure VoiceOver&#x27;s own speech does not cut off the app&#x27;s speech: use aria-live polite and keep live updates short. Announce listening state, play, pause, engine moves, and restored position briefly in that region.</li>
+        <li>No pop-ups, no alert() dialogs and no autoplay on load.</li>
+      </ol>
+      <h3>DEFINITION OF DONE</h3>
+      <ul>
+        <li>On an iPhone 11 in Safari with VoiceOver and stereo earphones, and with a physical board in front of the player, the player can start a game from a Play or Listen tap, hear Daniel (or a clearly announced fallback), speak moves that pass through one shared legal-move validator, receive spoken confirmation of ambiguous moves, hear activity-ordered recaps, and continue after interruptions with a Listen or Wake fallback when Safari drops recognition. Compact labelled buttons under headings remain available as a backup.</li>
+        <li>Live analysis uses the full twenty-narrator Greek and Roman cast plus Roddy, in the two-stage split: immediate human description and light strategy first, short in-character debate by two or three relevant voices while the engine thinks, then a later in-character report of the engine&#x27;s settled findings, never interrupting the player mid-thought. Characters are data-driven in the extensible format specified above.</li>
+        <li>The games database includes a small curated starter library across Indian defences, the Spanish, the English, Philidor and Greco-Italian lines, the Sicilian, and the Réti, with original or public-domain annotations only, clean PGN import and export, and clear respect for archive terms. Version 1 does not ship an encyclopaedic database.</li>
+        <li>The openings database is a compact, voice-browsable tree with branch, variation, main line, go back, explain this line, and next variation. The Openings Book gives rich narrator commentary in the book phase, and can, on request, steward the player into a more advanced thematic position or tabiya, or fast-forward by engine to a named target move (for example move 22), describe the arrived-at position richly in character (material, pawn structure, king safety, active pieces, threats and plans), and hand play back with the options to play on, branch or explore other candidate lines, or unpack the ideas.</li>
+        <li>recordMoveTelemetry runs after every committed legal move in both test mode and normal play, with the four required signals, decision time starting only on the opponent-move speech onend, and two unmixed ratings for physical-board play and fast / mental play, plus a manual engine-strength override.</li>
+        <li>Move sounds are a firm weighted-piece thud on wood, with distinct variants for move, capture, castle, check, promotion and illegal moves. Recorded sounds are licensed, credited, and used sparingly. No BBC sounds. Volume sliders and mute controls work. Ambient sound is off by default.</li>
+        <li>Save and resume work. Undo or takeback works. Banter stops at once if the player speaks. If SpeechRecognition is missing, the button and text-entry path still lets the player finish a game.</li>
+        <li>The &quot;Just in Case&quot; button opens a spacious Coaching and Menus area, with &quot;Back to Board&quot; at the top and bottom, and with headings that can be swiped through in VoiceOver or TalkBack. Two-finger triple tap, &quot;help&quot;, and a Help button all open the unified Help system, with the iOS Item Chooser conflict documented and backed up. Focused-piece verification uses both triple tap and double-tap-and-hold, with the honest VoiceOver pass-through note, plus &quot;verify move&quot;, &quot;tactical help&quot;, and a fallback button; gestures announce and verify, and do not commit a move on their own.</li>
+        <li>There are no gimmicky VoiceOver tricks, joke voices, or intrusive effects. The builder&#x27;s publish, share or deploy control remains clearly surfaced and is never buried or omitted. Every control is reachable and labelled under headings.</li>
+      </ul>
+
+  <button type="button" class="copy-btn" id="copy-again">Copy again</button>
+  <textarea id="copy-fallback" aria-hidden="true" tabindex="-1"></textarea>
+
+  <script>
+  (function () {
+    var COPIED = 'Brief copied. Now paste it into ChatGPT.';
+    var statusEl = document.getElementById("copy-status");
+    var box = document.getElementById("brief-box");
+    var hidden = document.getElementById("copy-fallback");
+    var announceTimer;
+
+    function announce(msg) {
+      statusEl.textContent = "";
+      if (announceTimer) clearTimeout(announceTimer);
+      announceTimer = setTimeout(function () {
+        statusEl.textContent = msg;
+      }, 40);
+    }
+
+    function fallbackCopy(text) {
+      hidden.value = text;
+      hidden.removeAttribute("aria-hidden");
+      hidden.style.position = "fixed";
+      hidden.style.left = "0";
+      hidden.style.top = "0";
+      hidden.style.width = "2em";
+      hidden.style.height = "2em";
+      hidden.style.opacity = "0.01";
+      hidden.style.clip = "auto";
+      hidden.style.margin = "0";
+      hidden.focus();
+      hidden.select();
+      try { hidden.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      hidden.blur();
+      hidden.style.cssText = "";
+      hidden.setAttribute("aria-hidden", "true");
+      return ok;
+    }
+
+    function copyBrief() {
+      var text = box.value;
+      function done() { announce(COPIED); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.getElementById("copy-brief").addEventListener("click", copyBrief);
+    document.getElementById("copy-again").addEventListener("click", copyBrief);
+  })();
+  </script>
+</body>
+</html>
